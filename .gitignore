@@ -1,0 +1,26 @@
+# Original raw archives & unorganized WhatsApp folders
+# (organized copies live in assets/images/)
+*.zip
+WhatsApp Unknown */
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+.cache/
+
+# Environment / local secrets
+.env
+.env.local
+.env.*.local

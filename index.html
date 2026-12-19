@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grace Property — Modern Apartments &amp; Property Management in Addis Ababa</title>
+  <meta name="description" content="Rent and manage modern 1, 2, and 3 bedroom apartments across Bole, 22, Summit, Gerji, Sarbet, and Bisrategebriel in Addis Ababa with Grace Property." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+        <div class="brand-mark">G</div>
+        <div class="brand-text">
+          <span class="brand-name">Grace Property</span>
+          <span class="brand-sub">Addis Ababa Living</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#listings">Apartments</a>
+        <a href="#gallery">Photo Gallery</a>
+        <a href="#services">Management</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="currency-toggle" role="group" aria-label="Currency toggle">
+          <button type="button" class="active" data-currency="ETB">ETB</button>
+          <button type="button" data-currency="USD">USD</button>
+        </div>
+        <button type="button" class="btn btn-ghost" id="savedNavBtn" title="View saved apartments">
+          ♥ <span class="saved-count" id="savedCount">0</span>
+        </button>
+        <button type="button" class="btn btn-primary" data-open-inquiry>Book a Viewing</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="eyebrow">● Addis Ababa · Rental Openings Available Now</div>
+        <h1>Find Your Next Home Across Addis Ababa</h1>
+        <p>
+          Grace Property rents and professionally manages modern 1, 2, and 3-bedroom apartments in
+          Bole, 22, Summit, Gerji, Sarbet, and Bisrategebriel — move-in ready and hassle-free.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <a href="#listings" class="btn btn-gold">Browse Available Apartments</a>
+          <button type="button" class="btn btn-secondary" data-open-inquiry>List Your Property</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>6+</strong>
+            <span>Prime Neighborhoods</span>
+          </div>
+          <div class="hero-stat">
+            <strong>1 · 2 · 3 BR</strong>
+            <span>Apartment Styles</span>
+          </div>
+          <div class="hero-stat">
+            <strong>75</strong>
+            <span>Real Property Photos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <div class="container search-shell">
+      <form class="search-card" id="searchForm">
+        <div class="field">
+          <label for="searchInput">Search</label>
+          <input id="searchInput" type="search" placeholder="e.g. furnished, balcony, Bole, 2-bedroom..." />
+        </div>
+        <div class="field">
+          <label for="filterNeighborhood">Neighborhood</label>
+          <select id="filterNeighborhood">
+            <option value="All">All Locations</option>
+            <option value="Bole">Bole</option>
+            <option value="22">22 (Hayahulet)</option>
+            <option value="Summit">Summit</option>
+            <option value="Gerji">Gerji</option>
+            <option value="Sarbet">Sarbet</option>
+            <option value="Bisrategebriel">Bisrategebriel</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterBedrooms">Bedrooms</label>
+          <select id="filterBedrooms">
+            <option value="all">Any Style</option>
+            <option value="1">1 Bedroom</option>
+            <option value="2">2 Bedrooms</option>
+            <option value="3">3 Bedrooms</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterSort">Sort By</label>
+          <select id="filterSort">
+            <option value="featured">Featured First</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="size-desc">Largest Area (m²)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="height:44px;padding-inline:1.6rem;">Search</button>
+      </form>
+    </div>
+
+    <!-- Listings -->
+    <section class="section" id="listings">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Current Openings</div>
+            <h2>Available Apartments</h2>
+            <p id="resultsSummary">Showing 9 available apartments across Addis Ababa</p>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="neighborhoodPills" aria-label="Filter by neighborhood"></div>
+
+        <div class="listings-grid" id="listingsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Full Photo Gallery -->
+    <section class="section section-alt" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Inside Our Properties</div>
+            <h2>Full Apartment Photo Gallery</h2>
+            <p>Browse real interior and building photos from Grace Property apartments across Addis Ababa. Click any photo to enlarge.</p>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <div class="gallery-more">
+          <button type="button" class="btn btn-secondary" id="loadMoreGalleryBtn">Show More Photos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Why Grace Property</div>
+            <h2>Complete Rental &amp; Property Management</h2>
+            <p>Whether you are searching for a comfortable home or want a trusted team to manage your apartment, we make every step convenient.</p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">🏙</div>
+            <h3>Prime Addis Ababa Locations</h3>
+            <p>Carefully selected apartments in Bole, 22, Summit, Gerji, Sarbet, and Bisrategebriel — close to schools, embassies, offices, and cafes.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🔑</div>
+            <h3>Hassle-Free Renting</h3>
+            <p>Transparent lease terms, flexible 1, 2, and 3-bedroom options, and fast viewing appointments tailored to your schedule.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🛠</div>
+            <h3>Full Owner Management</h3>
+            <p>Tenant screening, rent collection, routine maintenance, and regular property updates so owners enjoy stress-free income.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" id="contact" style="padding-top:0;">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Ready to tour an apartment?</h2>
+            <p>Tell us your preferred neighborhood and bedroom count, and our Grace Property leasing team will arrange a convenient viewing in Bole, 22, Summit, Gerji, Sarbet, or Bisrategebriel.</p>
+          </div>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-gold" data-open-inquiry>Schedule a Viewing</button>
+            <a href="#listings" class="btn btn-secondary" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.35);color:#fff;">Explore Openings</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="brand" style="margin-bottom:0.9rem;">
+            <div class="brand-mark">G</div>
+            <div class="brand-text">
+              <span class="brand-name">Grace Property</span>
+              <span class="brand-sub">Addis Ababa Living</span>
+            </div>
+          </a>
+          <p style="font-size:0.9rem;color:var(--ink-muted);max-width:300px;margin:0;">
+            Modern apartment rentals and full-service property management across Addis Ababa's most convenient neighborhoods.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Locations</h4>
+          <ul>
+            <li><a href="#listings">Bole &amp; Bole Atlas</a></li>
+            <li><a href="#listings">22 (Hayahulet)</a></li>
+            <li><a href="#listings">Summit &amp; Gerji</a></li>
+            <li><a href="#listings">Sarbet &amp; Bisrategebriel</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Apartment Styles</h4>
+          <ul>
+            <li><a href="#listings">1-Bedroom Apartments</a></li>
+            <li><a href="#listings">2-Bedroom Apartments</a></li>
+            <li><a href="#listings">3-Bedroom Residences</a></li>
+            <li><a href="#gallery">Photo Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>Addis Ababa, Ethiopia</li>
+            <li><a href="tel:+251900000000">+251 90 000 0000</a></li>
+            <li><a href="mailto:info@graceproperty.et">info@graceproperty.et</a></li>
+            <li>Mon – Sat · 8:30 AM – 6:30 PM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Grace Property. All rights reserved.</span>
+        <span>Update phone &amp; email placeholders in <code>index.html</code> with your live contact details.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Property Detail Modal -->
+  <div class="modal-backdrop" id="propertyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close="propertyModal" aria-label="Close">×</button>
+      <div class="modal-gallery">
+        <img id="modalMainImg" class="modal-main-img" src="" alt="Apartment preview" />
+        <div class="modal-thumbs" id="modalThumbs"></div>
+      </div>
+      <div class="modal-body">
+        <div class="card-loc" id="modalLoc"></div>
+        <div style="display:flex;align-items:start;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+          <div>
+            <h2 id="modalTitle" style="font-family:var(--font-display);margin:0 0 0.35rem;"></h2>
+            <p id="modalSpecs" style="margin:0;color:var(--ink-muted);font-weight:500;"></p>
+          </div>
+          <div class="price" id="modalPrice" style="font-size:1.45rem;"></div>
+        </div>
+        <p id="modalDesc" style="margin:1.1rem 0 0;color:var(--ink-muted);"></p>
+        <div class="amenities" id="modalAmenities"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <button type="button" class="btn btn-primary" id="modalScheduleBtn">Schedule a Viewing</button>
+          <button type="button" class="btn btn-secondary" data-close="propertyModal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inquiry / Viewing Modal -->
+  <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
+    <div class="modal modal-sm">
+      <button type="button" class="modal-close" data-close="inquiryModal" aria-label="Close" style="position:absolute;top:1rem;right:1rem;margin:0;">×</button>
+      <div class="section-kicker">Grace Property Leasing</div>
+      <h2 id="inquiryTitle" style="font-family:var(--font-display);margin:0 0 0.5rem;">Book a Viewing</h2>
+      <p style="margin:0 0 1.25rem;color:var(--ink-muted);font-size:0.92rem;">Leave your details and we will call or message you to confirm a convenient time.</p>
+      <form id="inquiryForm" style="display:flex;flex-direction:column;gap:0.9rem;">
+        <div class="field">
+          <label for="inquiryName">Full Name</label>
+          <input id="inquiryName" required placeholder="Your name" />
+        </div>
+        <div class="field">
+          <label for="inquiryPhone">Phone / WhatsApp</label>
+          <input id="inquiryPhone" required placeholder="+251 9..." />
+        </div>
+        <div class="field">
+          <label for="inquiryProperty">Preferred Apartment / Location</label>
+          <input id="inquiryProperty" placeholder="e.g. 2-Bedroom in Bole or Sarbet" />
+        </div>
+        <div class="field">
+          <label for="inquiryNotes">Notes (Move-in date, budget, etc.)</label>
+          <textarea id="inquiryNotes" rows="3" placeholder="Tell us what you are looking for..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.25rem;">Request Viewing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Enlarged apartment photo" />
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
